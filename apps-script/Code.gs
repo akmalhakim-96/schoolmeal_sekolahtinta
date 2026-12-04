@@ -1,12 +1,12 @@
 /**
- * School Meal – Sekolah Tinta : API untuk website (GitHub Pages).
- * Pasang dalam Google Sheet: Extensions → Apps Script → tampal fail ini → Deploy → Web app.
+ * School Meal – Sekolah Tinta: API for the website (GitHub Pages).
+ * Install in the Google Sheet: Extensions → Apps Script → paste this file → Deploy → Web app.
  *
- * ?action=years            → senarai tahun
- * ?q=nama&year=2026        → murid yang namanya padan (maks 30), dengan status setiap bulan
+ * ?action=years            → list of years
+ * ?q=nama&year=2026        → matching students (max 30) with status per month
  */
 
-// Nama tab yang dibaca: "MEAL SUBSCRIBER 2026", "MEAL SUBSCRIBER 2025", ...
+// Tabs that are read: "MEAL SUBSCRIBER 2026", "MEAL SUBSCRIBER 2025", ...
 var SHEET_PATTERN = /^MEAL SUBSCRIBER (\d{4})$/i;
 var MAX_RESULTS = 30;
 
@@ -42,7 +42,7 @@ function loadYears_() {
   years.sort(function (a, b) { return b.year.localeCompare(a.year); });
 
   var json = JSON.stringify(years);
-  if (json.length < 90000) cache.put('years', json, 60); // cache 1 minit sahaja
+  if (json.length < 90000) cache.put('years', json, 60); // cache for 1 minute only
   return years;
 }
 
@@ -55,7 +55,7 @@ function status_(v) {
   return '';
 }
 
-/** Cari baris header yang ada "Name" & "Class", kolum bulan = kolum lain selepasnya. */
+/** Find the header row with "Name" & "Class"; month columns are the other columns after it. */
 function parseSheet_(rows) {
   var skip = { status: 1, no: 1, 'class': 1, name: 1 };
   for (var h = 0; h < rows.length; h++) {
@@ -76,7 +76,7 @@ function parseSheet_(rows) {
       var klass = tidy_(rows[r][classI]);
       var s = months.map(function (m) { return status_(rows[r][m.i]); });
       var key = (name + '|' + klass).toLowerCase();
-      if (byKey[key]) { // nama berulang: gabungkan
+      if (byKey[key]) { // duplicate name: merge
         byKey[key].s = byKey[key].s.map(function (o, k) { return o || s[k]; });
       } else {
         byKey[key] = { n: name, c: klass, s: s };
@@ -90,7 +90,7 @@ function parseSheet_(rows) {
 
 function search_(years, q, year) {
   var y = years.filter(function (x) { return x.year === year; })[0] || years[0];
-  if (!y) return { error: 'Tiada tab "MEAL SUBSCRIBER <tahun>" dijumpai.' };
+  if (!y) return { error: 'No "MEAL SUBSCRIBER <year>" tab found.' };
   var words = tidy_(q).toLowerCase().split(' ').filter(String);
   if (tidy_(q).length < 2) return { year: y.year, months: y.months, results: [] };
   var results = y.students.filter(function (s) {

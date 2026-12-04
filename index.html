@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ===== Tema Sekolah Tinta (sama seperti Dismissal Card) ===== */
+/* ===== Sekolah Tinta theme (same as Dismissal Card) ===== */
 :root{
   --navy:#071a5c; --blue:#0a3fd0; --cyan:#39d0ff; --yellow:#ffc928; --green:#8bea3c;
   --ground:#f3f6fc; --ink:#0d1640; --muted:#4a5578; --line:#d6ddef;
@@ -55,7 +55,7 @@ input:focus{outline:3px solid var(--cyan);outline-offset:1px}
 .seg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(7,26,92,.15)}
 .seg button:focus-visible{outline:3px solid var(--cyan);outline-offset:1px}
 
-/* Senarai murid */
+/* Student list */
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .kid{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #e3e9f6;border-radius:16px;background:#fff;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .kid:hover,.kid:focus-visible{border-color:#b9c9ef;box-shadow:0 4px 14px rgba(10,63,208,.08);outline:none}
@@ -70,7 +70,7 @@ input:focus{outline:3px solid var(--cyan);outline-offset:1px}
 .spin{width:22px;height:22px;border:3px solid rgba(10,63,208,.2);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-/* Butiran murid */
+/* Student detail */
 .link{background:none;border:none;font:inherit;font-size:14px;font-weight:700;color:var(--blue);cursor:pointer;padding:0;min-height:40px;display:flex;align-items:center;gap:6px;align-self:flex-start}
 .found-head{display:flex;align-items:center;gap:12px}
 .tick{width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800}
@@ -157,40 +157,40 @@ footer b{color:var(--navy)}
     </div>
     <span class="chip">
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 4v3"/><path d="M8 5l1 2"/><path d="M16 5l-1 2"/></svg>
-      SEMAKAN CIKGU
+      TEACHER CHECK
     </span>
     <h1>School Meal <em id="tahun">2026</em></h1>
-    <p>Semak sama ada murid melanggan school meal bagi setiap bulan. Data dibaca terus dari Google Sheet sekolah.</p>
+    <p>Check whether a student is subscribed to the school meal for each month.</p>
     <ol class="steps" aria-hidden="true">
-      <li><b>1</b><span>Taip nama murid</span></li>
-      <li><b>2</b><span>Klik nama murid</span></li>
-      <li><b>3</b><span>Lihat status setiap bulan</span></li>
+      <li><b>1</b><span>Type the student's name</span></li>
+      <li><b>2</b><span>Tap the student's name</span></li>
+      <li><b>3</b><span>See the status for each month</span></li>
     </ol>
   </header>
 
   <div class="side">
 
-    <!-- Skrin carian -->
+    <!-- Search screen -->
     <main class="card" id="vSearch">
       <div class="field">
-        <label for="q">Nama murid</label>
+        <label for="q">Student name</label>
         <div class="inwrap">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="Contoh: Aisyah" autocomplete="off" enterkeyhint="search">
+          <input id="q" type="search" placeholder="e.g. Aisyah" autocomplete="off" enterkeyhint="search">
         </div>
       </div>
       <div class="field">
-        <span class="k">TAHUN</span>
-        <div class="seg" id="years" role="group" aria-label="Tahun"></div>
+        <span class="k">YEAR</span>
+        <div class="seg" id="years" role="group" aria-label="Year"></div>
       </div>
       <ul class="list" id="results" aria-live="polite"></ul>
     </main>
 
-    <!-- Skrin butiran -->
+    <!-- Detail screen -->
     <main class="card" id="vDetail" hidden>
       <button class="link" id="back" type="button">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        Kembali ke carian
+        Back to search
       </button>
       <div class="found-head">
         <div class="tick" id="dAv"></div>
@@ -200,34 +200,38 @@ footer b{color:var(--navy)}
         </div>
       </div>
       <div class="sum">
-        <div class="y"><b id="dYes">0</b><span>Ambil school meal</span></div>
-        <div class="n"><b id="dNo">0</b><span>Tidak ambil</span></div>
+        <div class="y"><b id="dYes">0</b><span>Subscribed</span></div>
+        <div class="n"><b id="dNo">0</b><span>Not subscribed</span></div>
       </div>
       <div class="field">
-        <span class="k" id="dYear">STATUS MENGIKUT BULAN</span>
+        <span class="k" id="dYear">STATUS BY MONTH</span>
         <div class="months" id="dMonths"></div>
       </div>
     </main>
 
     <section class="help" id="help">
-      <span class="tag">CARA GUNA</span>
+      <span class="tag">HOW TO USE</span>
       <ol class="how">
-        <li><span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><b>Taip nama murid</b><span>Sekurang-kurangnya 2 huruf. Boleh taip sebahagian nama sahaja.</span></div></li>
-        <li><span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><b>Klik nama murid</b><span>Pastikan kelas murid betul jika ada nama yang sama.</span></div></li>
-        <li><span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>Lihat status bulan</b><span>Hijau = ambil school meal, merah = tidak ambil.</span></div></li>
+        <li><span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><b>Type the student's name</b><span>At least 2 letters. Part of the name is enough.</span></div></li>
+        <li><span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><b>Tap the student's name</b><span>Check the class if two students share a similar name.</span></div></li>
+        <li><span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>See the monthly status</b><span>Green = subscribed, red = not subscribed.</span></div></li>
       </ol>
     </section>
 
-    <footer>© <b>Sekolah Tinta</b> · School Meal</footer>
+    <footer><b>School Meal System</b> · <span id="ver"></span></footer>
   </div>
 </div>
 
 <script>
-  // ⬇️ URL Web App Apps Script (berakhir dengan /exec)
+  // System version: update on every deploy (see VERSION.md)
+  const APP_VERSION = "v3";
+  const APP_DEPLOYED = "4 Dec 2026";
+
+  // Apps Script Web App URL (ends with /exec)
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby58HgnOFJ-UiZpfOwglqGTX7nT45d4AhcWpEGhSC2nHqQTgfsw9DImLtqG_xd7cT7n/exec";
 
   const $ = (id) => document.getElementById(id);
-  const LABEL = { yes: "✓ Ambil", no: "✕ Tidak ambil", "": "Tiada rekod" };
+  const LABEL = { yes: "✓ Subscribed", no: "✕ Not subscribed", "": "No record" };
   const ICON = {
     search: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     none: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
@@ -263,7 +267,7 @@ footer b{color:var(--navy)}
   }
 
   async function init() {
-    msg("Memuatkan…", "load");
+    msg("Loading…", "load");
     try {
       const { years } = await api({ action: "years" });
       years.forEach((y) => {
@@ -273,22 +277,22 @@ footer b{color:var(--navy)}
         $("years").appendChild(b);
       });
       if (years.length) setYear(years[0]);
-      $("q").value.trim().length >= 2 ? search() : msg("Taip sekurang-kurangnya 2 huruf nama murid.");
-    } catch (e) { msg("Gagal sambung ke data. Cuba muat semula halaman.", "err"); }
+      $("q").value.trim().length >= 2 ? search() : msg("Type at least 2 letters of the student's name.");
+    } catch (e) { msg("Could not connect to the data. Please reload the page.", "err"); }
   }
 
   async function search() {
     const q = $("q").value.trim();
-    if (q.length < 2) { msg("Taip sekurang-kurangnya 2 huruf nama murid."); return; }
+    if (q.length < 2) { msg("Type at least 2 letters of the student's name."); return; }
     const my = ++seq;
-    msg("Mencari…", "load");
+    msg("Searching…", "load");
     try {
       const data = await api({ q, year });
       if (my !== seq) return;
       current = data;
       const list = $("results");
       list.innerHTML = "";
-      if (!data.results.length) { msg("Tiada nama dijumpai untuk tahun " + data.year + ".", "none"); return; }
+      if (!data.results.length) { msg("No student found for " + data.year + ".", "none"); return; }
       data.results.forEach((s) => {
         const li = document.createElement("li");
         const b = document.createElement("button");
@@ -301,14 +305,14 @@ footer b{color:var(--navy)}
         li.appendChild(b);
         list.appendChild(li);
       });
-    } catch (e) { if (my === seq) msg("Ralat: " + e.message, "err"); }
+    } catch (e) { if (my === seq) msg("Error: " + e.message, "err"); }
   }
 
   function show(s) {
     $("dAv").textContent = initials(s.n);
     $("dName").textContent = s.n;
     $("dClass").textContent = s.c;
-    $("dYear").textContent = "STATUS MENGIKUT BULAN · " + current.year;
+    $("dYear").textContent = "STATUS BY MONTH · " + current.year;
     $("dYes").textContent = s.s.filter((x) => x === "yes").length;
     $("dNo").textContent = s.s.filter((x) => x === "no").length;
     const box = $("dMonths");
@@ -332,6 +336,7 @@ footer b{color:var(--navy)}
     $("vSearch").hidden = false; $("help").hidden = false;
     $("q").focus();
   };
+  $("ver").textContent = APP_VERSION + " · Deployed " + APP_DEPLOYED;
   $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 350); });
   init();
 </script>

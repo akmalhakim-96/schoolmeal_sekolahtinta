@@ -1,0 +1,17 @@
+# School Meal System – versions
+
+When you deploy a new version, update `APP_VERSION` and `APP_DEPLOYED` in `index.html`
+and add a row here. The footer of the website shows the version that is live.
+
+| Version | Commit | Changes |
+|---|---|---|
+| **v1** | `5339910` | Simple search page + School Meal logo, data read live from Google Sheet via Apps Script |
+| **v2** | `94767f0` | New look matching the Dismissal Card theme (navy hero, cards, year buttons, summary) |
+| **v3** | (commit after v2) | Website in English + system version shown in the footer |
+
+## Roll back to an older version
+
+```
+git checkout 94767f0 -- index.html      # back to v2
+git commit -m "Roll back to v2" && git push
+```

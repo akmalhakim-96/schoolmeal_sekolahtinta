@@ -76,12 +76,16 @@ input:focus{outline:3px solid var(--cyan);outline-offset:1px}
 .tick{width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800}
 .fname{font-size:19px;font-weight:800;line-height:1.3;word-break:break-word;color:var(--navy)}
 .fkelas{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:#eaf1ff;color:var(--blue);font-size:12.5px;font-weight:700}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sum div{border-radius:14px;padding:12px 14px}
-.sum .y{background:var(--ok-bg);color:var(--ok)}
-.sum .n{background:var(--no-bg);color:var(--no)}
-.sum b{display:block;font-size:24px;line-height:1.1}
-.sum span{font-size:12px;font-weight:700}
+/* This month */
+.now{border-radius:18px;padding:18px;display:flex;align-items:center;gap:14px;background:#f1f4fb;color:var(--muted)}
+.now.yes{background:var(--ok-bg);color:var(--ok)}
+.now.no{background:var(--no-bg);color:var(--no)}
+.now .big{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:26px;font-weight:800}
+.now small{display:block;font-size:11.5px;font-weight:800;letter-spacing:1.2px;opacity:.85}
+.now b{display:block;font-size:24px;line-height:1.15;font-weight:800;margin-top:2px}
+.now span.per{display:block;font-size:12.5px;font-weight:600;margin-top:3px;opacity:.85}
+.mrow .tag{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--blue);background:#eaf1ff;padding:2px 7px;border-radius:99px}
+.mrow.cur{background:#f8faff}
 .k{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted)}
 .months{display:flex;flex-direction:column;border:1.5px solid #e3e9f6;border-radius:16px;overflow:hidden}
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;font-weight:700;font-size:14.5px}
@@ -109,6 +113,13 @@ footer{margin-top:auto;padding:18px 16px calc(22px + env(safe-area-inset-bottom)
 footer b{color:var(--navy)}
 
 /* ===== Responsif ===== */
+@media (max-width:599px){
+  body.searching .hero{padding-bottom:70px;gap:8px}
+  body.searching .hero .chip,body.searching .hero p{display:none}
+  body.searching .hero h1{font-size:22px}
+  body.searching .brand img{width:44px;height:44px}
+  body.searching .side{min-height:100vh;min-height:100dvh}
+}
 @media (max-width:360px){
   .hero{padding-left:18px;padding-right:18px}
   .hero h1{font-size:24px}
@@ -199,9 +210,9 @@ footer b{color:var(--navy)}
           <span class="fkelas" id="dClass"></span>
         </div>
       </div>
-      <div class="sum">
-        <div class="y"><b id="dYes">0</b><span>Subscribed</span></div>
-        <div class="n"><b id="dNo">0</b><span>Not subscribed</span></div>
+      <div class="now" id="dNow">
+        <span class="big" id="dNowIc"></span>
+        <div><small id="dNowLbl">THIS MONTH</small><b id="dNowSt"></b><span class="per" id="dNowPer"></span></div>
       </div>
       <div class="field">
         <span class="k" id="dYear">STATUS BY MONTH</span>
@@ -224,7 +235,7 @@ footer b{color:var(--navy)}
 
 <script>
   // System version: update on every deploy (see VERSION.md)
-  const APP_VERSION = "v3";
+  const APP_VERSION = "v4";
   const APP_DEPLOYED = "4 Dec 2026";
 
   // Apps Script Web App URL (ends with /exec)
@@ -238,6 +249,26 @@ footer b{color:var(--navy)}
     go: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>'
   };
   let year = "", current = { year: "", months: [] }, timer, seq = 0;
+
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const MON = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+  // Does a period label such as "Oct - Dec" or "Apr -May" include month m (0-11)?
+  function periodHas(label, m) {
+    const ms = (label.toLowerCase().match(/[a-z]+/g) || []).map((w) => MON[w.slice(0, 3)]).filter((x) => x !== undefined);
+    if (!ms.length) return false;
+    const a = ms[0], b = ms[ms.length - 1];
+    return a <= b ? m >= a && m <= b : m >= a || m <= b;
+  }
+
+  // Phones: move the search box to the top so results are not hidden behind the keyboard
+  function lift() {
+    if (window.innerWidth >= 600) return;
+    document.body.classList.add("searching");
+    requestAnimationFrame(() => {
+      const y = $("vSearch").getBoundingClientRect().top + window.scrollY - 8;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    });
+  }
 
   const initials = (n) => n.split(/\s+/).filter((w) => !/^(bin|binti|bt|b|bte)$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
@@ -313,16 +344,24 @@ footer b{color:var(--navy)}
     $("dName").textContent = s.n;
     $("dClass").textContent = s.c;
     $("dYear").textContent = "STATUS BY MONTH · " + current.year;
-    $("dYes").textContent = s.s.filter((x) => x === "yes").length;
-    $("dNo").textContent = s.s.filter((x) => x === "no").length;
+    // Status for the current month
+    const now = new Date();
+    const ci = current.months.findIndex((m) => periodHas(m, now.getMonth()));
+    const cst = ci > -1 ? (s.s[ci] || "") : "";
+    $("dNow").className = "now " + cst;
+    $("dNowIc").textContent = cst === "yes" ? "✓" : cst === "no" ? "✕" : "–";
+    $("dNowLbl").textContent = "THIS MONTH · " + MONTHS[now.getMonth()].toUpperCase() + " " + current.year;
+    $("dNowSt").textContent = cst === "yes" ? "Subscribed" : cst === "no" ? "Not subscribed" : "No record";
+    $("dNowPer").textContent = ci > -1 ? "Period: " + current.months[ci] : "No period for this month in the sheet";
     const box = $("dMonths");
     box.innerHTML = "";
     current.months.forEach((m, i) => {
       const st = s.s[i] || "";
       const row = document.createElement("div");
-      row.className = "mrow " + st;
+      row.className = "mrow " + st + (i === ci ? " cur" : "");
       row.innerHTML = '<span class="when"><i></i><span></span></span><span class="pill ' + st + '"></span>';
       row.querySelector(".when span").textContent = m;
+      if (i === ci) row.querySelector(".when").insertAdjacentHTML("beforeend", '<span class="tag">NOW</span>');
       row.querySelector(".pill").textContent = LABEL[st];
       box.appendChild(row);
     });
@@ -337,6 +376,7 @@ footer b{color:var(--navy)}
     $("q").focus();
   };
   $("ver").textContent = APP_VERSION + " · Deployed " + APP_DEPLOYED;
+  $("q").addEventListener("focus", lift);
   $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 350); });
   init();
 </script>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>School Meal – Sekolah Tinta</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#1f2933; --muted:#6b7280; --line:#e5e7eb;
+          --yes:#15803d; --yes-bg:#dcfce7; --no:#b91c1c; --no-bg:#fee2e2; --accent:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; font-size:.95rem; }
+  .row { display:flex; gap:8px; }
+  input, select { font:inherit; padding:14px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  input { flex:1; font-size:1.05rem; }
+  input:focus, select:focus { outline:2px solid var(--accent); border-color:transparent; }
+  ul { list-style:none; padding:0; margin:12px 0 0; }
+  li button { width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:10px;
+              padding:12px 14px; margin-bottom:8px; font:inherit; cursor:pointer; color:inherit; }
+  li button:hover, li button:focus { border-color:var(--accent); }
+  .name { font-weight:600; display:block; }
+  .class { color:var(--muted); font-size:.9rem; }
+  .hint { color:var(--muted); text-align:center; padding:24px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-top:16px; }
+  .back { background:none; border:0; color:var(--accent); font:inherit; cursor:pointer; padding:0; margin-bottom:12px; }
+  .card h2 { margin:0; font-size:1.2rem; }
+  .months { margin-top:16px; }
+  .m { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+  .badge { padding:6px 12px; border-radius:999px; font-weight:600; font-size:.9rem; white-space:nowrap; }
+  .yes { background:var(--yes-bg); color:var(--yes); }
+  .no { background:var(--no-bg); color:var(--no); }
+  .none { background:#f3f4f6; color:var(--muted); }
+  footer { color:var(--muted); font-size:.8rem; text-align:center; margin-top:32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🍱 School Meal – Sekolah Tinta</h1>
+  <p class="sub">Taip nama murid, kemudian klik nama untuk lihat status school meal.</p>
+
+  <div id="search-view">
+    <div class="row">
+      <input id="q" type="search" placeholder="Cari nama murid…" autocomplete="off" autofocus>
+      <select id="year" aria-label="Tahun"></select>
+    </div>
+    <ul id="results"></ul>
+  </div>
+
+  <div id="detail-view" hidden>
+    <div class="card">
+      <button class="back" id="back">← Kembali ke carian</button>
+      <h2 id="d-name"></h2>
+      <div class="class" id="d-class"></div>
+      <div class="months" id="d-months"></div>
+    </div>
+  </div>
+
+  <footer>Data dibaca terus dari Google Sheet sekolah.</footer>
+</main>
+
+<script>
+  // ⬇️ Tampal URL Web App Apps Script di sini (berakhir dengan /exec)
+  const SCRIPT_URL = "PASTE_APPS_SCRIPT_URL_HERE";
+
+  const $ = (id) => document.getElementById(id);
+  const LABEL = { yes: "✅ Ambil", no: "❌ Tidak ambil", "": "Tiada rekod" };
+  const CLS = { yes: "yes", no: "no", "": "none" };
+  let current = { year: "", months: [] };
+  let timer, seq = 0;
+
+  const hint = (text) => { $("results").innerHTML = '<li class="hint"></li>'; $("results").firstChild.textContent = text; };
+
+  async function api(params) {
+    const res = await fetch(SCRIPT_URL + "?" + new URLSearchParams(params));
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    return data;
+  }
+
+  async function init() {
+    if (!SCRIPT_URL.startsWith("https://")) { hint("SCRIPT_URL belum ditetapkan dalam index.html."); return; }
+    try {
+      const { years } = await api({ action: "years" });
+      years.forEach((y) => $("year").add(new Option(y, y)));
+      hint("Taip sekurang-kurangnya 2 huruf.");
+    } catch (e) { hint("Gagal sambung ke data: " + e.message); }
+  }
+
+  async function search() {
+    const q = $("q").value.trim();
+    if (q.length < 2) { hint("Taip sekurang-kurangnya 2 huruf."); return; }
+    const my = ++seq;
+    hint("Mencari…");
+    try {
+      const data = await api({ q, year: $("year").value });
+      if (my !== seq) return; // ada carian lebih baru
+      current = data;
+      const list = $("results");
+      list.innerHTML = "";
+      if (!data.results.length) { hint("Tiada nama dijumpai untuk tahun " + data.year + "."); return; }
+      data.results.forEach((s) => {
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.innerHTML = '<span class="name"></span><span class="class"></span>';
+        b.querySelector(".name").textContent = s.n;
+        b.querySelector(".class").textContent = s.c;
+        b.onclick = () => show(s);
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+    } catch (e) { if (my === seq) hint("Ralat: " + e.message); }
+  }
+
+  function show(s) {
+    $("d-name").textContent = s.n;
+    $("d-class").textContent = s.c + " · Tahun " + current.year;
+    const box = $("d-months");
+    box.innerHTML = "";
+    current.months.forEach((m, i) => {
+      const st = s.s[i] || "";
+      const row = document.createElement("div");
+      row.className = "m";
+      row.innerHTML = '<span></span><span class="badge ' + CLS[st] + '"></span>';
+      row.children[0].textContent = m;
+      row.children[1].textContent = LABEL[st];
+      box.appendChild(row);
+    });
+    $("search-view").hidden = true;
+    $("detail-view").hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  $("back").onclick = () => { $("detail-view").hidden = true; $("search-view").hidden = false; $("q").focus(); };
+  $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 350); });
+  $("year").addEventListener("change", search);
+  init();
+</script>
+</body>
+</html>

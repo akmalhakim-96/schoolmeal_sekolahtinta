@@ -15,7 +15,8 @@
   .sub { color:var(--muted); margin:0 0 20px; font-size:.95rem; }
   .row { display:flex; gap:8px; }
   input, select { font:inherit; padding:14px; border:1px solid var(--line); border-radius:10px; background:#fff; }
-  input { flex:1; font-size:1.05rem; }
+  input { flex:1; min-width:0; font-size:1.05rem; }
+  select { flex:none; }
   input:focus, select:focus { outline:2px solid var(--accent); border-color:transparent; }
   ul { list-style:none; padding:0; margin:12px 0 0; }
   li button { width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:10px;

@@ -111,6 +111,14 @@ input:focus{outline:3px solid var(--cyan);outline-offset:1px}
 
 footer{margin-top:auto;padding:18px 16px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--muted)}
 footer b{color:var(--navy)}
+.osc{display:flex;align-items:center;gap:12px;margin:16px 16px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#0b3fc4,#071a5c);color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(7,26,92,.18)}
+.osc img{width:44px;height:44px;border-radius:50%;background:#fff;flex-shrink:0}
+.osc div{flex:1;min-width:0}
+.osc small{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--yellow)}
+.osc b{display:block;font-size:14.5px;margin-top:1px}
+.osc span{display:block;font-size:12px;color:#c9d4f5;margin-top:1px}
+.osc svg{flex-shrink:0;color:var(--cyan)}
+.osc:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 
 /* ===== Responsif ===== */
 @media (max-width:599px){
@@ -123,7 +131,7 @@ footer b{color:var(--navy)}
 @media (max-width:360px){
   .hero{padding-left:18px;padding-right:18px}
   .hero h1{font-size:24px}
-  .card,.help{margin-left:10px;margin-right:10px}
+  .card,.help,.osc{margin-left:10px;margin-right:10px}
   .card{padding:18px 16px}
 }
 @media (min-width:600px){
@@ -131,7 +139,7 @@ footer b{color:var(--navy)}
   .chip{align-self:center}
   .hero h1{font-size:38px}
   .hero p{font-size:16px;max-width:520px}
-  .side>.card,.side>.help{width:calc(100% - 64px);max-width:560px;margin-left:auto;margin-right:auto}
+  .side>.card,.side>.help,.side>.osc{width:calc(100% - 64px);max-width:560px;margin-left:auto;margin-right:auto}
   .card{margin-top:-60px;padding:28px}
   .help{margin-top:20px}
 }
@@ -150,7 +158,7 @@ footer b{color:var(--navy)}
   .steps li:last-child b{border-color:var(--yellow);color:var(--yellow)}
   .side{min-height:100vh;min-height:100dvh;padding:48px clamp(32px,4vw,72px) 0}
   .side::before{content:"";margin-bottom:auto}
-  .side>.card,.side>.help{width:100%;max-width:480px;margin-left:auto;margin-right:auto}
+  .side>.card,.side>.help,.side>.osc{width:100%;max-width:480px;margin-left:auto;margin-right:auto}
   .card{margin-top:0;padding:32px}
 }
 @media (min-width:1024px) and (max-height:700px){
@@ -225,13 +233,19 @@ footer b{color:var(--navy)}
       </ol>
     </section>
 
+    <a class="osc" id="osc" href="https://akmalhakim-96.github.io/OneStopCenter/" target="_blank" rel="noopener">
+      <img src="assets/osc.png" alt="">
+      <div><small>PART OF</small><b>One Stop Center</b><span>All Sekolah Tinta apps in one place</span></div>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+    </a>
+
     <footer><b>School Meal System</b> · <span id="ver"></span></footer>
   </div>
 </div>
 
 <script>
   // System version: update on every deploy (see VERSION.md)
-  const APP_VERSION = "v6";
+  const APP_VERSION = "v7";
   const APP_DEPLOYED = "7 Dec 2026";
 
   // Apps Script Web App URL (ends with /exec)

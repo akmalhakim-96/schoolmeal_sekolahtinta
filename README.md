@@ -41,6 +41,11 @@ Link website: `https://<username>.github.io/schoolmeal_sekolahtinta/`
 
 > Kalau ubah `Code.gs` kemudian, buat **Deploy → Manage deployments → Edit → New version** supaya URL kekal sama.
 
+## One Stop Center
+School Meal ialah sebahagian daripada **One Stop Center Sekolah Tinta**
+(https://akmalhakim-96.github.io/OneStopCenter/). Website ini ada kad "Part of One Stop Center",
+dan One Stop Center patut ada link ke https://schoolmeal.sekolahtinta.my.
+
 ## Nota privasi
 API hanya pulangkan nama yang dicari (min. 2 huruf, maks. 30 keputusan), bukan senarai penuh,
 dan website ditanda `noindex` supaya tidak masuk Google Search. Sesiapa yang ada link masih boleh mencari,

@@ -8,7 +8,8 @@ and add a row here. The footer of the website shows the version that is live.
 | **v1** | `5339910` | Simple search page + School Meal logo, data read live from Google Sheet via Apps Script |
 | **v2** | `94767f0` | New look matching the Dismissal Card theme (navy hero, cards, year buttons, summary) |
 | **v3** | `b1548c0` | Website in English + system version shown in the footer |
-| **v4** | (commit after v3) | Phone: search box moves to the top so results are not behind the keyboard. Student page shows this month's status instead of the subscribed/not subscribed counts |
+| **v4** | `ca54cf2` | Phone: search box moves to the top so results are not behind the keyboard. Student page shows this month's status instead of the subscribed/not subscribed counts |
+| **v5** | (commit after v4) | Only the current year is shown (year buttons removed) |
 
 ## Roll back to an older version
 

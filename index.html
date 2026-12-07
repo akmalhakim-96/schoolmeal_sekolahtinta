@@ -190,10 +190,6 @@ footer b{color:var(--navy)}
           <input id="q" type="search" placeholder="e.g. Aisyah" autocomplete="off" enterkeyhint="search">
         </div>
       </div>
-      <div class="field">
-        <span class="k">YEAR</span>
-        <div class="seg" id="years" role="group" aria-label="Year"></div>
-      </div>
       <ul class="list" id="results" aria-live="polite"></ul>
     </main>
 
@@ -235,8 +231,8 @@ footer b{color:var(--navy)}
 
 <script>
   // System version: update on every deploy (see VERSION.md)
-  const APP_VERSION = "v4";
-  const APP_DEPLOYED = "4 Dec 2026";
+  const APP_VERSION = "v5";
+  const APP_DEPLOYED = "7 Dec 2026";
 
   // Apps Script Web App URL (ends with /exec)
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby58HgnOFJ-UiZpfOwglqGTX7nT45d4AhcWpEGhSC2nHqQTgfsw9DImLtqG_xd7cT7n/exec";
@@ -294,20 +290,15 @@ footer b{color:var(--navy)}
   function setYear(y) {
     year = y;
     $("tahun").textContent = y;
-    [...$("years").children].forEach((b) => b.classList.toggle("on", b.dataset.y === y));
   }
 
   async function init() {
     msg("Loading…", "load");
     try {
       const { years } = await api({ action: "years" });
-      years.forEach((y) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.textContent = y; b.dataset.y = y;
-        b.onclick = () => { setYear(y); search(); };
-        $("years").appendChild(b);
-      });
-      if (years.length) setYear(years[0]);
+      // Only the current year (falls back to the latest year in the sheet)
+      const thisYear = String(new Date().getFullYear());
+      if (years.length) setYear(years.includes(thisYear) ? thisYear : years[0]);
       $("q").value.trim().length >= 2 ? search() : msg("Type at least 2 letters of the student's name.");
     } catch (e) { msg("Could not connect to the data. Please reload the page.", "err"); }
   }

@@ -43,7 +43,7 @@ Link website: `https://<username>.github.io/schoolmeal_sekolahtinta/`
 
 ## One Stop Center
 School Meal ialah sebahagian daripada **One Stop Center Sekolah Tinta**
-(https://akmalhakim-96.github.io/OneStopCenter/). Website ini ada kad "Part of One Stop Center",
+(https://onestopcenter.sekolahtinta.my/). Website ini ada kad "Part of One Stop Center",
 dan One Stop Center patut ada link ke https://schoolmeal.sekolahtinta.my.
 
 ## Nota privasi

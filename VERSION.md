@@ -11,7 +11,8 @@ and add a row here. The footer of the website shows the version that is live.
 | **v4** | `ca54cf2` | Phone: search box moves to the top so results are not behind the keyboard. Student page shows this month's status instead of the subscribed/not subscribed counts |
 | **v5** | `44ac3f6` | Only the current year is shown (year buttons removed) |
 | **v6** | `9f21a3d` | Spelling-tolerant search in Apps Script (e.g. "Zhareeff" finds "Zhariff"). Needs Code.gs redeployed as a new version |
-| **v7** | (commit after v6) | "Part of One Stop Center" card linking to the Sekolah Tinta One Stop Center |
+| **v7** | `5b75a5c` | "Part of One Stop Center" card linking to the Sekolah Tinta One Stop Center |
+| **v8** | (commit after v7) | One Stop Center link now goes to https://onestopcenter.sekolahtinta.my |
 
 ## Roll back to an older version
 

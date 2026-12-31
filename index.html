@@ -245,8 +245,8 @@ footer b{color:var(--navy)}
 
 <script>
   // System version: update on every deploy (see VERSION.md)
-  const APP_VERSION = "v8";
-  const APP_DEPLOYED = "8 Dec 2026";
+  const APP_VERSION = "v9";
+  const APP_DEPLOYED = "31 Dec 2026";
 
   // Apps Script Web App URL (ends with /exec)
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby58HgnOFJ-UiZpfOwglqGTX7nT45d4AhcWpEGhSC2nHqQTgfsw9DImLtqG_xd7cT7n/exec";
@@ -310,9 +310,8 @@ footer b{color:var(--navy)}
     msg("Loading…", "load");
     try {
       const { years } = await api({ action: "years" });
-      // Only the current year (falls back to the latest year in the sheet)
-      const thisYear = String(new Date().getFullYear());
-      if (years.length) setYear(years.includes(thisYear) ? thisYear : years[0]);
+      // Always the newest "MEAL SUBSCRIBER <year>" tab in the sheet (the API lists newest first)
+      if (years.length) setYear(years.reduce((a, b) => (Number(b) > Number(a) ? b : a)));
       $("q").value.trim().length >= 2 ? search() : msg("Type at least 2 letters of the student's name.");
     } catch (e) { msg("Could not connect to the data. Please reload the page.", "err"); }
   }
@@ -350,12 +349,14 @@ footer b{color:var(--navy)}
     $("dClass").textContent = s.c;
     $("dYear").textContent = "STATUS BY MONTH · " + current.year;
     // Status for the current month
-    const now = new Date();
-    const ci = current.months.findIndex((m) => periodHas(m, now.getMonth()));
+    // Same year as today: this month. Sheet for a later year: January. Earlier year: December.
+    const now = new Date(), sy = Number(current.year), ty = now.getFullYear();
+    const mi = sy === ty ? now.getMonth() : sy > ty ? 0 : 11;
+    const ci = current.months.findIndex((m) => periodHas(m, mi));
     const cst = ci > -1 ? (s.s[ci] || "") : "";
     $("dNow").className = "now " + cst;
     $("dNowIc").textContent = cst === "yes" ? "✓" : cst === "no" ? "✕" : "–";
-    $("dNowLbl").textContent = "THIS MONTH · " + MONTHS[now.getMonth()].toUpperCase() + " " + current.year;
+    $("dNowLbl").textContent = (sy === ty ? "THIS MONTH · " : sy > ty ? "STARTS · " : "LAST MONTH · ") + MONTHS[mi].toUpperCase() + " " + current.year;
     $("dNowSt").textContent = cst === "yes" ? "Subscribed" : cst === "no" ? "Not subscribed" : "No record";
     $("dNowPer").textContent = ci > -1 ? "Period: " + current.months[ci] : "No period for this month in the sheet";
     const box = $("dMonths");
@@ -366,7 +367,7 @@ footer b{color:var(--navy)}
       row.className = "mrow " + st + (i === ci ? " cur" : "");
       row.innerHTML = '<span class="when"><i></i><span></span></span><span class="pill ' + st + '"></span>';
       row.querySelector(".when span").textContent = m;
-      if (i === ci) row.querySelector(".when").insertAdjacentHTML("beforeend", '<span class="tag">NOW</span>');
+      if (i === ci) row.querySelector(".when").insertAdjacentHTML("beforeend", '<span class="tag">' + (sy === ty ? "NOW" : sy > ty ? "START" : "LAST") + '</span>');
       row.querySelector(".pill").textContent = LABEL[st];
       box.appendChild(row);
     });

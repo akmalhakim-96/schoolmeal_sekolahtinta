@@ -12,7 +12,8 @@ and add a row here. The footer of the website shows the version that is live.
 | **v5** | `44ac3f6` | Only the current year is shown (year buttons removed) |
 | **v6** | `9f21a3d` | Spelling-tolerant search in Apps Script (e.g. "Zhareeff" finds "Zhariff"). Needs Code.gs redeployed as a new version |
 | **v7** | `5b75a5c` | "Part of One Stop Center" card linking to the Sekolah Tinta One Stop Center |
-| **v8** | (commit after v7) | One Stop Center link now goes to https://onestopcenter.sekolahtinta.my |
+| **v8** | `e94ba92` | One Stop Center link now goes to https://onestopcenter.sekolahtinta.my |
+| **v9** | (commit after v8) | Always shows the newest "MEAL SUBSCRIBER <year>" tab (e.g. 2027 as soon as the tab exists). For a future year the top card shows January |
 
 ## Roll back to an older version
 
